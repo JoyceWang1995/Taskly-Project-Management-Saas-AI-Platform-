@@ -17,7 +17,7 @@ Taskly is a project management interface built with **Vue 3, JavaScript, and Tai
 | AI integration | OpenAI Python SDK with `gpt-4o-mini` |
 | Environment configuration | python-dotenv |
 
-The frontend uses Vue, not React. GitHub may show **Vue** as the primary repository language because most frontend code is stored in `.vue` files, which combine templates, JavaScript, and optional CSS.
+
 
 ## Quick Start
 
