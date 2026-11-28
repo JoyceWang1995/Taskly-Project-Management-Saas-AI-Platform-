@@ -1,99 +1,106 @@
-## 🚀 快速开始 (Quick Start)
+## 🚀 Quick Start
 
-### 1. 环境准备 (Prerequisites)
+### 1. Prerequisites
 
-确保您的系统已安装以下环境：
-- [Node.js](https://nodejs.org/) (建议 LTS 版本)
-- [Python](https://www.python.org/) (3.8 或更高版本)
+Make sure the following are installed on your system:
 
-### 2. 后端设置 (Backend Setup)
+- [Node.js](https://nodejs.org/) (LTS version recommended)
+- [Python](https://www.python.org/) (version 3.8 or later)
 
-后端负责处理 AI 对话请求。
+### 2. Backend Setup
 
-#### A. 安装依赖
-打开终端，进入项目根目录，运行以下命令安装 Python 依赖：
+The backend handles AI chat requests.
+
+#### A. Install Dependencies
+
+Open a terminal, navigate to the project root directory, and run the following command to install the Python dependencies:
 
 ```powershell
 pip install -r backend/requirements.txt
 ```
 
-#### B. 配置 AI 接口 (AI Configuration)
-在 `backend` 目录下创建一个名为 `.env` 的文件（或者修改现有的），并填入您的 OpenAI API 密钥：
+#### B. Configure the AI API
 
-**文件路径**: `backend/.env`
+Create a file named `.env` in the `backend` directory (or edit the existing file) and enter your OpenAI API key:
+
+**File path**: `backend/.env`
 
 ```env
-# 必填：您的 OpenAI API 密钥
+# Required: Your OpenAI API key
 OPENAI_API_KEY=sk-your-api-key-here...
 
-# 选填：如果您使用的是中转/代理服务，请修改 Base URL
-# 默认值: https://api.openai.com/v1
+# Optional: Change the Base URL if you are using a relay or proxy service
+# Default: https://api.openai.com/v1
 OPENAI_BASE_URL=https://api.openai.com/v1
 ```
 
-> **注意**: 请确保您的 API Key 有余额，并且支持 `gpt-4o-mini` 模型。
+> **Note**: Make sure your API account has sufficient credit and your API key has access to the `gpt-4o-mini` model.
 
-#### C. 启动后端
-在项目根目录下运行：
+#### C. Start the Backend
+
+Run the following command from the project root directory:
 
 ```powershell
 python -m uvicorn backend.main:app --reload --port 8000
 ```
-当终端显示 `Uvicorn running on http://0.0.0.0:8000` 时，表示后端启动成功。
+
+When the terminal displays `Uvicorn running on http://0.0.0.0:8000`, the backend has started successfully.
 
 ---
 
-### 3. 前端设置 (Frontend Setup)
+### 3. Frontend Setup
 
-前端界面通过代理与后端通信。
+The frontend communicates with the backend through a proxy.
 
-#### A. 安装依赖
-打开一个新的终端窗口（保持后端终端运行），进入项目根目录：
+#### A. Install Dependencies
+
+Open a new terminal window (keep the backend terminal running) and navigate to the project root directory:
 
 ```powershell
 npm install
 ```
 
-#### B. 启动前端
-运行开发服务器：
+#### B. Start the Frontend
+
+Run the development server:
 
 ```powershell
 npm run dev
 ```
 
-现在，您可以访问 [http://localhost:5173](http://localhost:5173) 查看项目。
+You can now view the project at [http://localhost:5173](http://localhost:5173).
 
 ---
 
-## 🤖 验证 AI 功能
+## 🤖 Verify the AI Feature
 
-1. 确保后端 (`Port 8000`) 和前端 (`Port 5173`) 都在运行。
-2. 在网页底部找到蓝色的 **AI Chat Bar**。
-3. 输入测试消息（例如："分析当前任务风险"）。
-4. 如果收到来自 "Echo" 的回复，说明 AI 接口配置成功。
+1. Make sure both the backend (`Port 8000`) and frontend (`Port 5173`) are running.
+2. Find the blue **AI Chat Bar** at the bottom of the page.
+3. Enter a test message (for example, "Analyze the risks associated with the current tasks").
+4. If you receive a reply from "Echo", the AI API has been configured successfully.
 
 ---
 
-## ❓ 常见问题排查 (Troubleshooting)
+## ❓ Troubleshooting
 
-| 问题现象 | 可能原因 | 解决方案 |
+| Issue | Possible Cause | Solution |
 | :--- | :--- | :--- |
-| **Network Error** / 无法连接 | 后端未启动 | 检查 8000 端口终端是否要在运行。 |
-| **401 Invalid API Key** | Key 错误 | 检查 `backend/.env` 文件中的 Key 是否正确。 |
-| **Insufficient Quota** | 余额不足 | 检查 OpenAI 账户余额。 |
-| **404 Not Found** | 代理未生效 | 尝试重启前端 `npm run dev`。 |
+| **Network Error** / Unable to connect | The backend is not running | Check that the backend terminal is still running and the server is listening on port 8000. |
+| **401 Invalid API Key** | Incorrect API key | Check that the key in `backend/.env` is correct. |
+| **Insufficient Quota** | Insufficient credit | Check your OpenAI account balance. |
+| **404 Not Found** | The proxy is not working | Try restarting the frontend with `npm run dev`. |
 
 ---
 
-## 📂 项目结构
+## 📂 Project Structure
 
 ```
 taskly/
-├── src/                # 前端 Vue 源码
-├── backend/            # 后端 Python 源码
-│   ├── main.py         # FastAPI 主程序
-│   ├── .env            # 配置文件 (需手动创建/检查)
+├── src/                # Frontend Vue source code
+├── backend/            # Backend Python source code
+│   ├── main.py         # Main FastAPI application
+│   ├── .env            # Configuration file (create/check manually)
 │   └── requirements.txt
-├── package.json        # 前端依赖配置
-└── README.md           # 本说明文件
+├── package.json        # Frontend dependency configuration
+└── README.md           # This documentation file
 ```
